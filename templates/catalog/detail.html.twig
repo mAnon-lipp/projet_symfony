@@ -53,6 +53,13 @@
                         <div><dt>Durée</dt><dd>{{ (album.totalDuration // 60)|format('%02d') }}:{{ (album.totalDuration % 60)|format('%02d') }}</dd></div>
                         <div><dt>Label</dt><dd>{{ album.label ?: 'Non renseigné' }}</dd></div>
                     </dl>
+                    <div class="album-detail-actions">
+                        {% if app.user %}
+                            <a class="primary-button" href="{{ path('app_diary', {album_id: album.id}) }}">Ajouter une écoute</a>
+                        {% else %}
+                            <a class="primary-button" href="{{ path('app_login') }}">Se connecter pour ajouter une écoute</a>
+                        {% endif %}
+                    </div>
                 </div>
             </section>
 

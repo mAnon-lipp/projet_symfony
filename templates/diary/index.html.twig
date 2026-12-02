@@ -20,9 +20,11 @@
                 <div class="autocomplete-results" role="listbox"></div>
             </form>
 
-            <nav class="public-nav diary-nav" aria-label="Account navigation">
-                <a class="active" href="{{ path('app_diary') }}">Diary</a>
-                <a href="{{ path('catalog_search') }}">Explore</a>
+            <nav class="public-nav" aria-label="Public navigation">
+                <a href={{ path('catalog_search') }}>Explore</a>
+                {% if app.user %}
+                    <a href="{{ path('app_diary') }}">Diary</a>
+                {% endif %}
             </nav>
 
             <div class="account-actions">

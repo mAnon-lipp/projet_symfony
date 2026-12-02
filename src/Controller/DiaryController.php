@@ -6,6 +6,7 @@ use App\Entity\Album;
 use App\Entity\Review;
 use App\Entity\User;
 use App\Form\DiaryEntryType;
+use App\Repository\AlbumRepository;
 use App\Repository\ReviewRepository;
 use App\Service\MusicCatalogService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -25,6 +26,7 @@ final class DiaryController extends AbstractController
     public function index(
         Request $request,
         ReviewRepository $reviewRepository,
+        AlbumRepository $albumRepository,
         MusicCatalogService $catalogService,
         EntityManagerInterface $entityManager,
     ): Response {
@@ -39,6 +41,18 @@ final class DiaryController extends AbstractController
             ->setComment('')
             ->setIsFavorite(false);
         $form = $this->createForm(DiaryEntryType::class, $review);
+
+        $albumId = $request->query->getInt('album_id');
+        if ($albumId > 0) {
+            $album = $albumRepository->find($albumId);
+            if (!$album instanceof Album) {
+                throw $this->createNotFoundException('Album introuvable.');
+            }
+
+            $form->get('artist')->setData($album->getArtist()?->getName() ?? '');
+            $form->get('album')->setData($album->getTitle() ?? '');
+        }
+
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {

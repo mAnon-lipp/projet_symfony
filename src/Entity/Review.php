@@ -26,7 +26,7 @@ class Review
     private ?int $rating = null;
 
     #[ORM\Column(type: Types::TEXT)]
-    private ?string $comment = null;
+    private string $comment = '';
 
     #[ORM\Column]
     private ?\DateTimeImmutable $listened_at = null;
@@ -87,14 +87,14 @@ class Review
         return $this;
     }
 
-    public function getComment(): ?string
+    public function getComment(): string
     {
         return $this->comment;
     }
 
-    public function setComment(string $comment): static
+    public function setComment(?string $comment): static
     {
-        $this->comment = $comment;
+        $this->comment = $comment ?? '';
 
         return $this;
     }

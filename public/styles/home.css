@@ -47,7 +47,7 @@ h1 { font-size: 29px; line-height: 1.15; margin: 0; }
 .helper-copy { color: #928d87; font-size: 10px; margin: 7px 0 0; }
 .helper-copy a { color: #a5b4fc; }
 .content-section { padding: 0 24px; }
-.community-section { margin-top: -1px; }
+.community-section { margin-top: 25px; }
 .popular-section { margin-top: 43px; }
 .section-heading { align-items: flex-end; display: flex; justify-content: space-between; margin-bottom: 7px; }
 h2 { font-size: 17px; margin: 0 0 2px; }
@@ -237,6 +237,7 @@ h2 { font-size: 17px; margin: 0 0 2px; }
 .album-detail-info h1 { font-size: 38px; margin: 0 0 5px; }
 .album-detail-artist { color: #b5b0aa; font-size: 15px; margin: 0 0 28px; }
 .album-facts { border-top: 1px solid #4f4c47; display: grid; gap: 15px 20px; grid-template-columns: 1fr 1fr; margin: 0; padding-top: 18px; }
+.album-detail-actions { margin-top: 20px; }
 .album-facts div { min-width: 0; }
 .album-facts dt { color: #928d87; font-size: 10px; margin-bottom: 4px; }
 .album-facts dd { font-size: 13px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

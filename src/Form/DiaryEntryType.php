@@ -11,6 +11,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\LessThanOrEqual;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Range;
 
@@ -35,8 +36,15 @@ class DiaryEntryType extends AbstractType
                 ->add('listenedAt', DateType::class, [
                     'widget' => 'single_text',
                     'input' => 'datetime_immutable',
+                    'attr' => [
+                        'max' => (new \DateTimeImmutable())->format('Y-m-d'),
+                    ],
                     'constraints' => [
                         new NotBlank(message: 'Choose a valid listening date.'),
+                        new LessThanOrEqual(
+                            value: 'today',
+                            message: 'Listening date cannot be in the future.',
+                        ),
                     ],
                 ]);
         }

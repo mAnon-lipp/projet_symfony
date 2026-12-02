@@ -18,9 +18,11 @@
                 <input name="q" type="search" value="{{ query }}" placeholder="Rechercher un album ou un artiste…" aria-label="Rechercher un album ou un artiste" autocomplete="off">
                 <div class="autocomplete-results" role="listbox"></div>
             </form>
-            <nav class="public-nav diary-nav" aria-label="Account navigation">
-                <a href="{{ path('app_diary') }}">Diary</a>
-                <a class="active" href="{{ path('catalog_search') }}">Explore</a>
+            <nav class="public-nav" aria-label="Public navigation">
+                <a href={{ path('catalog_search') }}>Explore</a>
+                {% if app.user %}
+                    <a href="{{ path('app_diary') }}">Diary</a>
+                {% endif %}
             </nav>
             <div class="account-actions">
                 {% if app.user %}
